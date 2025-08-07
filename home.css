@@ -1,0 +1,509 @@
+/* --- Global & Reset Dasar --- */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Font lebih modern */
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    /* Warna latar belakang ringan yang konsisten */
+    color: #333;
+    /* Warna teks dasar */
+}
+
+
+/* --- Container Umum --- */
+
+.container {
+    max-width: 1200px;
+    /* Lebar maksimal konten */
+    margin: 20px auto;
+    /* Pusat kontainer dan beri margin atas/bawah */
+    padding: 0 20px;
+    /* Padding di kiri dan kanan */
+    display: flex;
+    /* Untuk product-list dan cart-items diatur ulang nanti jika perlu */
+    flex-wrap: wrap;
+    gap: 20px;
+    /* Jarak antar elemen dalam container */
+    justify-content: center;
+}
+
+
+/* --- Navbar --- */
+
+.navbar {
+    background-color: #482bf1;
+    /* Warna biru ungu dari input terbaru */
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    /* Bayangan untuk header */
+}
+
+.navbar .logo a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.8em;
+    /* Ukuran font lebih besar */
+    font-weight: bold;
+}
+
+.navbar nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.navbar nav ul li {
+    margin-left: 25px;
+    /* Jarak antar item menu */
+}
+
+.navbar nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+}
+
+.navbar nav ul li a i {
+    margin-right: 8px;
+    /* Jarak ikon dari teks */
+}
+
+
+/* Cart Button di Navbar */
+
+.cart-btn {
+    background: none;
+    /* Hilangkan latar belakang tombol */
+    color: white;
+    /* Warna teks putih */
+    border: none;
+    padding: 10px 18px;
+    /* Padding yang lebih besar */
+    border-radius: 25px;
+    /* Tombol lebih bulat */
+    cursor: pointer;
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.3s ease;
+    /* Transisi untuk hover */
+}
+
+.cart-btn:hover {
+    opacity: 0.8;
+    /* Efek hover lebih halus */
+}
+
+.cart-btn i {
+    margin-right: 8px;
+    /* Jarak ikon keranjang dari teks */
+}
+
+#cart-count {
+    background-color: #ffc107;
+    /* Warna kuning untuk angka */
+    color: #333;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 7px;
+    margin-left: 5px;
+    font-size: 0.9em;
+    min-width: 18px;
+    /* Pastikan lingkaran cukup besar untuk angka 0-9 */
+    text-align: center;
+}
+
+
+/* --- Product List Page --- */
+
+#product-list {
+    /* Sudah diatur display:flex, flex-wrap, gap, justify-content di .container */
+    padding: 20px 0;
+    /* Memberi ruang di atas dan bawah */
+}
+
+.product {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    /* Border lebih terang */
+    border-radius: 8px;
+    /* Sudut lebih bulat */
+    padding: 20px;
+    text-align: center;
+    width: 220px;
+    /* Ukuran produk yang lebih konsisten */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Bayangan lebih halus */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    /* Transisi untuk hover */
+    cursor: pointer;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    /* Efek naik saat hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.product img {
+    max-width: 100%;
+    height: 180px;
+    /* Tinggi gambar yang konsisten */
+    object-fit: contain;
+    /* Memastikan gambar tidak terpotong */
+    margin-bottom: 15px;
+}
+
+.product h4 {
+    font-size: 1.2em;
+    color: #444;
+    margin-bottom: 10px;
+    height: 3.6em;
+    /* Batasi tinggi untuk 2-3 baris judul */
+    overflow: hidden;
+    /* Sembunyikan jika lebih */
+    text-overflow: ellipsis;
+    /* Tambahkan elipsis jika tersembunyi */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Batasi 2 baris */
+    -webkit-box-orient: vertical;
+}
+
+.product p {
+    font-size: 1.1em;
+    color: #007bff;
+    /* Warna biru untuk harga */
+    font-weight: bold;
+}
+
+
+/* --- Product Detail Page --- */
+
+.detail {
+    /* Menggantikan #product-detail untuk konsistensi nama class/id */
+    display: none;
+    /* Default hidden */
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 800px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    /* Gunakan flexbox untuk tata letak konten detail */
+    flex-direction: column;
+    /* Susun vertikal */
+    align-items: center;
+    /* Pusatkan item secara horizontal */
+    text-align: center;
+    /* Teks default terpusat */
+}
+
+.detail h2 {
+    font-size: 2em;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.detail img {
+    max-width: 250px;
+    /* Gambar lebih besar */
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 20px;
+    border: 1px solid #f0f0f0;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.detail p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 20px;
+    text-align: justify;
+    /* Teks deskripsi lebih rapi */
+}
+
+.detail h3 {
+    font-size: 1.8em;
+    color: #28a745;
+    /* Harga hijau */
+    margin-bottom: 25px;
+}
+
+.detail button {
+    padding: 12px 25px;
+    font-size: 1.1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 0 10px 10px;
+    /* Margin antar tombol */
+    border: none;
+    /* Hilangkan border default */
+}
+
+.detail #addToCartDetailBtn {
+    /* Menggunakan ID spesifik untuk tombol tambah ke keranjang */
+    background-color: #007bff;
+    /* Warna biru */
+    color: white;
+}
+
+.detail #addToCartDetailBtn:hover {
+    background-color: #0056b3;
+}
+
+
+/* --- Cart Page --- */
+
+.cart-page {
+    display: none;
+    /* Default hidden */
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 900px;
+    /* Lebar halaman keranjang */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-page h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 2.2em;
+}
+
+#cart-items {
+    /* Menggunakan ID spesifik untuk kontainer item keranjang */
+    display: flex;
+    flex-direction: column;
+    /* Atur item keranjang secara vertikal */
+    gap: 15px;
+    /* Jarak antar item */
+    margin-bottom: 30px;
+    /* Jarak dari total */
+}
+
+.cart-item {
+    background-color: #fdfdfd;
+    /* Latar belakang item keranjang */
+    border: 1px solid #eee;
+    /* Border lebih halus */
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    /* Pusatkan item secara vertikal */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    /* Bayangan ringan */
+}
+
+.cart-item img {
+    width: 80px;
+    /* Ukuran gambar di keranjang */
+    height: 80px;
+    object-fit: contain;
+    margin-right: 20px;
+    border: 1px solid #f0f0f0;
+    border-radius: 4px;
+    padding: 3px;
+}
+
+.cart-item h4 {
+    flex-grow: 1;
+    /* Biarkan judul mengambil ruang yang tersedia */
+    font-size: 1.1em;
+    color: #333;
+    margin: 0;
+}
+
+.cart-item p {
+    margin: 0 15px 0 0;
+    /* Margin kanan untuk memisahkan informasi */
+    font-size: 0.95em;
+    color: #666;
+    white-space: nowrap;
+    /* Pastikan teks tidak patah baris */
+}
+
+.cart-item p:last-of-type {
+    /* Untuk paragraf total per item */
+    font-weight: bold;
+    color: #28a745;
+    /* Warna hijau untuk total */
+    margin-right: 20px;
+}
+
+.remove-from-cart {
+    background-color: #dc3545;
+    /* Merah untuk hapus */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+.remove-from-cart:hover {
+    background-color: #c82333;
+}
+
+.cart-total {
+    text-align: right;
+    /* Pusatkan total ke kanan */
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #eee;
+    /* Garis pemisah */
+}
+
+.cart-total h3 {
+    font-size: 1.8em;
+    color: #007bff;
+    /* Warna biru untuk total keranjang */
+    margin: 0;
+}
+
+
+/* --- Back Buttons --- */
+
+.back-btn {
+    /* Umum untuk semua tombol kembali */
+    background-color: #6c757d;
+    /* Warna abu-abu */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #5a6268;
+}
+
+
+/* Tombol Kembali ke Home di halaman keranjang (override spesifik) */
+
+.cart-page>.back-btn {
+    display: block;
+    margin: 30px auto 0 auto;
+    width: fit-content;
+}
+
+
+/* --- Media Queries (Responsivitas) --- */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px;
+    }
+    .navbar nav ul {
+        margin-top: 10px;
+        justify-content: center;
+        width: 100%;
+    }
+    .navbar nav ul li {
+        margin: 0 10px;
+    }
+    .product {
+        width: 180px;
+        padding: 15px;
+    }
+    .detail {
+        padding: 20px;
+        max-width: 95%;
+    }
+    .detail img {
+        max-width: 180px;
+    }
+    .cart-page {
+        padding: 20px;
+        max-width: 95%;
+    }
+    .cart-item {
+        flex-wrap: wrap;
+        /* Izinkan item bungkus baris */
+        text-align: center;
+        justify-content: center;
+    }
+    .cart-item img {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    .cart-item h4,
+    .cart-item p {
+        flex-basis: 100%;
+        /* Ambil seluruh lebar */
+        margin: 5px 0;
+    }
+    .remove-from-cart {
+        margin-top: 10px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .product {
+        width: 150px;
+        padding: 10px;
+    }
+    .product img {
+        height: 120px;
+    }
+    .product h4 {
+        font-size: 1em;
+        height: 3em;
+    }
+    .product p {
+        font-size: 0.9em;
+    }
+    .cart-btn {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+    .detail button {
+        padding: 10px 20px;
+        font-size: 1em;
+        margin: 0 5px 10px;
+    }
+    .cart-item {
+        flex-direction: column;
+        /* Stack vertically on very small screens */
+        align-items: center;
+    }
+}
+
+.checkout-btn {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+}
